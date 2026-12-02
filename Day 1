@@ -1,0 +1,21 @@
+from collections import Counter
+import math
+
+with open("AOC1.txt", "r") as f:
+    ids = [int(line.strip()) for line in f if line.strip()]
+
+counts = Counter(ids)
+
+top_three = counts.most_common(3)
+print(top_three)
+
+top_three_ids = [item[0] for item in top_three]
+answer = math.prod(top_three_ids)
+
+print(answer)
+
+least_three = counts.most_common()[:-4:-1]
+print(least_three)
+least_three_ids = [item[0] for item in least_three]
+answer = math.prod(least_three_ids)
+print(answer)
